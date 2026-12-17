@@ -27,6 +27,7 @@ class UnitChecker(object):
     # Unit
     def __init__(self, name, default=0, start=0, end=0, step=1, decimal=2, scale=1, unit=UNIT_METRIC):
         self._name = name
+        self._default = default
         self._start = start
         self._end = end
         self._step = step
@@ -70,7 +71,7 @@ class UnitChecker(object):
         return self._unit
 
     def check(self, value):
-        if self._start and self._end:
+        if self._start is not None and self._end is not None:
             if value > self._end:
                 value = self._end
                 logger.warning("{0}: over limit and is set to {1}".format(self._name, self._end))
